@@ -1,7 +1,7 @@
 #!/bin/bash
-# Saca la configuración de los 5 routers de Alhena Simulator por SSH/SCP
+# Saca la configuración de los 6 routers de Alhena Simulator por SSH/SCP
 # y la guarda en una carpeta con la fecha. Se ejecuta en el anfitrión (tu Ubuntu).
-# Antes: sudo ip route add 10.0.0.0/8 via 192.168.122.166
+# Antes: sudo ip route add 10.0.0.0/8 via 192.168.122.103   (eth2 del FRR)
 #        sudo tac_plus -C /etc/tac_plus.conf   (los Cisco usan TACACS para victor)
 
 # Carpeta de destino: Escritorio/Alhena_configs/AAAA-MM-DD
@@ -31,6 +31,10 @@ ssh $OPC vyos@10.4.0.1 "/opt/vyatta/bin/vyatta-op-cmd-wrapper show configuration
 # z-monitorizacion (Junos, 10.5.0.1): configuración en formato set con victor
 echo "== z-monitorizacion (Junos)"
 ssh $OPC victor@10.5.0.1 "show configuration | display set | no-more" > "$DESTINO/z-monitorizacion.conf"
+
+# DMZ-Firewall-Internet (FRR, 10.6.0.1): última copia que copia-frr.sh deja en ~/backups de victor en cada wr
+echo "== DMZ-Firewall-Internet (FRR)"
+ssh $OPC victor@10.6.0.1 'cat ~/backups/frr.conf' > "$DESTINO/dmz-firewall-internet.conf"
 
 # Resumen: tamaño de cada fichero (si alguno sale con 0 bytes, ese router falló)
 echo

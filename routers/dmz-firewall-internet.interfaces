@@ -1,0 +1,18 @@
+# DMZ-Firewall-Internet (FRR): Edit network configuration del nodo en GNS3
+# eth0 (R-Central) y eth1 (DMZ) se configuran en vtysh (ver dmz-firewall-internet.conf)
+
+# eth2 → NAT: IP fija para que la ruta de tu Ubuntu no cambie
+auto eth2
+iface eth2 inet static
+    address 192.168.122.103
+    netmask 255.255.255.0
+    gateway 192.168.122.1
+    # activar el reenvío de paquetes (IPv4 e IPv6)
+    up sysctl -w net.ipv4.ip_forward=1
+    up sysctl -w net.ipv6.conf.all.forwarding=1
+    # NAT: lo que sale a internet desde 10.0.0.0/8 sale con la IP del FRR
+    up iptables -t nat -A POSTROUTING -s 10.0.0.0/8 -o eth2 -j MASQUERADE
+    # DNS: los dos de Alhena (ellos reenvían a internet lo que no es suyo)
+    up echo nameserver 10.1.255.253 > /etc/resolv.conf
+    up echo nameserver 10.3.255.253 >> /etc/resolv.conf
+    up echo search alhena.com >> /etc/resolv.conf

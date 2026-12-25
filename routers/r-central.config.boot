@@ -42,6 +42,9 @@ interfaces {
         hw-id "0c:68:70:ea:00:04"
     }
     ethernet eth5 {
+        address "10.255.255.41/30"
+        address "2021:16:17:20::2/64"
+        description "FRR"
         hw-id "0c:68:70:ea:00:05"
     }
     ethernet eth6 {
@@ -54,7 +57,8 @@ interfaces {
         hw-id "0c:68:70:ea:00:08"
     }
     ethernet eth9 {
-        address "dhcp"
+        address "10.255.255.41/30"
+        address "2021:16:17:20::2/64"
         hw-id "0c:68:70:ea:00:09"
     }
     loopback lo {
@@ -62,27 +66,11 @@ interfaces {
 }
 nat {
     source {
-        rule 10 {
-            outbound-interface {
-                name "eth9"
-            }
-            source {
-                address "10.0.0.0/8"
-            }
-            translation {
-                address "masquerade"
-            }
-        }
     }
 }
 protocols {
     ospf {
         area 0 {
-        }
-        default-information {
-            originate {
-                always
-            }
         }
         interface eth0 {
             area "0"
@@ -102,6 +90,12 @@ protocols {
         interface eth4 {
             area "0"
             network "broadcast"
+        }
+        interface eth5 {
+            area "0"
+        }
+        interface eth9 {
+            area "0"
         }
         parameters {
             router-id "4.4.4.4"
@@ -127,6 +121,12 @@ protocols {
             area "0.0.0.0"
         }
         interface eth4 {
+            area "0.0.0.0"
+        }
+        interface eth5 {
+            area "0.0.0.0"
+        }
+        interface eth9 {
             area "0.0.0.0"
         }
         parameters {
