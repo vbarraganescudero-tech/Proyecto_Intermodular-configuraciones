@@ -35,6 +35,8 @@ ssh $OPC victor@10.5.0.1 "show configuration | display set | no-more" > "$DESTIN
 # DMZ-Firewall-Internet (FRR, 10.6.0.1): última copia que copia-frr.sh deja en ~/backups de victor en cada wr
 echo "== DMZ-Firewall-Internet (FRR)"
 ssh $OPC victor@10.6.0.1 'cat ~/backups/frr.conf' > "$DESTINO/dmz-firewall-internet.conf"
+# script de arranque del FRR: IP de eth2, NAT y DNS (lo lanza el start command del nodo)
+ssh $OPC victor@10.6.0.1 'cat /etc/frr/arranque-nat.sh' > "$DESTINO/dmz-firewall-internet-arranque.sh"
 
 # Resumen: tamaño de cada fichero (si alguno sale con 0 bytes, ese router falló)
 echo
