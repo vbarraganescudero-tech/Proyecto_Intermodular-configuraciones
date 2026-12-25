@@ -22,8 +22,6 @@ interfaces {
     ethernet eth2 {
         address "10.4.0.1/16"
         address "2021:16:17:4::1/64"
-        address "2021:16:17:4::2/64"
-        address "10.4.0.2/16"
         hw-id "0c:68:70:ea:00:02"
         ipv6 {
             address {
@@ -127,8 +125,6 @@ protocols {
         }
     }
     static {
-        route 0.0.0.0/0 {
-        }
     }
 }
 service {
@@ -166,6 +162,7 @@ service {
     snmp {
         community public {
             authorization "ro"
+            client "10.5.0.12"
         }
     }
     ssh {
@@ -181,7 +178,7 @@ system {
             speed "115200"
         }
     }
-    host-name "vyos"
+    host-name "R-Central"
     login {
         user vyos {
             authentication {
