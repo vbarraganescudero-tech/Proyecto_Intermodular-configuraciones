@@ -1,0 +1,24 @@
+// Carga la clave TSIG compartida con los DHCP
+include "/var/cache/bind/ddns.key";
+
+// Zona directa: nombre -> IP (A y AAAA)
+zone "alhena.com" {
+    type master;
+    file "db.alhena.com";
+    // Acepta cambios firmados con la clave
+    allow-update { key ddns-key; };
+};
+
+// Zona inversa IPv4 de toda la red 10.0.0.0/8
+zone "10.in-addr.arpa" {
+    type master;
+    file "/var/cache/bind/db.alhena_ipv4";
+    allow-update { key ddns-key; };
+};
+
+// Zona inversa IPv6 de todo el laboratorio 2021:16:17::/48
+zone "7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa" {
+    type master;
+    file "/var/cache/bind/db.alhena_ipv6";
+    allow-update { key ddns-key; };
+};

@@ -1,0 +1,55 @@
+$ORIGIN .
+$TTL 86400	; 1 day
+10.in-addr.arpa		IN SOA	ns1.alhena.com. admin.alhena.com. (
+				2026122351 ; serial
+				28800      ; refresh (8 hours)
+				7200       ; retry (2 hours)
+				2419200    ; expire (4 weeks)
+				86400      ; minimum (1 day)
+				)
+			NS	ns1.alhena.com.
+			NS	ns2.alhena.com.
+$ORIGIN 1.10.in-addr.arpa.
+1.0			PTR	despacho3.alhena.com.
+253.255			PTR	ns1.alhena.com.
+$TTL 600	; 10 minutes
+2.40			PTR	ger-victor.alhena.com.
+			DHCID	( AAEB/btOmahzH+D5TCnqWUMZvef8eLs+JsuuBrK5X8Jp
+				LL0= ) ; 1 1 32
+$ORIGIN 2.10.in-addr.arpa.
+$TTL 86400	; 1 day
+1.0			PTR	despacho1.alhena.com.
+$TTL 600	; 10 minutes
+1.10			PTR	age-nerea.alhena.com.
+			DHCID	( AAEBHtTYAdoqHFtFhY+o4xk9krjmPhug4zYU7kuHh3TF
+				zU4= ) ; 1 1 32
+$TTL 86400	; 1 day
+254.255			PTR	dhcp-secundario.alhena.com.
+$ORIGIN 3.10.in-addr.arpa.
+1.0			PTR	despacho2.alhena.com.
+$TTL 600	; 10 minutes
+1.20			PTR	adm-jefe.alhena.com.
+			DHCID	( AAEBdrU0nec9tmkvmwrmFweWFdVjh2tLQ2OJyhZXZV9K
+				9Ic= ) ; 1 1 32
+$TTL 86400	; 1 day
+253.255			PTR	ns2.alhena.com.
+$TTL 600	; 10 minutes
+1.30			PTR	inf-david.alhena.com.
+			DHCID	( AAEBw0vr6uhZJH6OitEY0Ofb33fJ8eOg+pw1m9n/YxFS
+				Gk0= ) ; 1 1 32
+$ORIGIN 4.10.in-addr.arpa.
+$TTL 86400	; 1 day
+1.0			PTR	r-central.alhena.com.
+254.255			PTR	dhcp-primario.alhena.com.
+$TTL 600	; 10 minutes
+1.30			PTR	inf-honorio.alhena.com.
+			DHCID	( AAEB/25YKMjdKeScXoRBm9bR6m3ItnXmuF79Kc///tWE
+				CVY= ) ; 1 1 32
+$ORIGIN 0.5.10.in-addr.arpa.
+$TTL 86400	; 1 day
+1			PTR	z-monitorizacion.alhena.com.
+10			PTR	prometheus.alhena.com.
+11			PTR	grafana.alhena.com.
+12			PTR	snmp-exporter.alhena.com.
+14			PTR	kea-exporter.alhena.com.
+15			PTR	dns-exporter.alhena.com.

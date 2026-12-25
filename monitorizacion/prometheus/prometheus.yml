@@ -1,0 +1,81 @@
+# Configuración general: Prometheus recoge las métricas cada 15 segundos
+global:
+  scrape_interval: 15s
+
+# Sin reglas de alertas aquí (las alertas se gestionan en Grafana)
+rule_files: []
+
+scrape_configs:
+  # El propio Prometheus, para vigilar que está funcionando
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["10.5.0.10:9090"]
+
+  # Routers por SNMP a través del snmp-exporter (10.5.0.12)
+  - job_name: "routers_snmp"
+    metrics_path: /snmp
+    params:
+      # Comunidad SNMP v2 configurada en el snmp-exporter
+      auth: [public_v2]
+      # Módulo que lee las interfaces (tráfico, estado, errores)
+      module: [if_mib]
+    static_configs:
+      # Despacho-3: red 10.1.0.0/16 (Gerencia)
+      - targets: [10.1.0.1]
+        labels:
+          device: Cisco
+          router: Despacho-3
+      # Despacho-1: red 10.2.0.0/16 (Agentes)
+      - targets: [10.2.0.1]
+        labels:
+          device: MikroTik
+          router: Despacho-2
+      # Despacho-2: red 10.3.0.0/16 (Administración)
+      - targets: [10.3.0.1]
+        labels:
+          device: Cisco
+          router: Despacho-1
+      # R-Central: router principal con salida a internet
+      - targets: [10.4.0.1]
+        labels:
+          device: VyOS
+          router: R-Central
+      # z-monitorizacion: router de la red de Monitorización
+      - targets: [10.5.0.1]
+        labels:
+          device: Junos
+          router: z-monitorizacion
+    relabel_configs:
+      # Pasa la IP del router como parámetro "target" al snmp-exporter
+      - source_labels: [__address__]
+        target_label: __param_target
+      # Las peticiones se hacen al snmp-exporter, no al router directamente
+      - target_label: __address__
+        replacement: 10.5.0.12:9116
+      # En Prometheus se muestra la IP del router como "instance"
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # Los dos servidores Kea a través del kea-exporter (10.5.0.14)
+  - job_name: "kea"
+    static_configs:
+      # Puerto 9547: Kea primario (10.4.255.254, red de R-Central)
+      - targets: ["10.5.0.14:9547"]
+        labels:
+          servidor: dhcp-Primario
+      # Puerto 9548: Kea secundario (10.2.255.254, red del Despacho-1)
+      - targets: ["10.5.0.14:9548"]
+        labels:
+          servidor: dhcp-Secundario
+
+  # Los dos DNS a través del dns-exporter (por IP, por si cae el DNS)
+  - job_name: "dns"
+    static_configs:
+      # Puerto 9119: DNS primario (10.1.255.253, Despacho-3)
+      - targets: ["10.5.0.15:9119"]
+        labels:
+          servidor: DNS-Primario
+      # Puerto 9120: DNS secundario (10.3.255.253, Despacho-2)
+      - targets: ["10.5.0.15:9120"]
+        labels:
+          servidor: DNS-Secundario

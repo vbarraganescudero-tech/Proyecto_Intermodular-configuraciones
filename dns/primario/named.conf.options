@@ -1,0 +1,27 @@
+// Redes que pueden preguntar: laboratorio, localhost y NAT
+acl lab { 10.0.0.0/8; 2021:16:17::/48; 127.0.0.1; ::1; 192.168.122.0/24; };
+options {
+    // Carpeta de los ficheros de zona
+    directory "/var/cache/bind";
+    // Escucha por IPv4 e IPv6
+    listen-on { any; };
+    listen-on-v6 { any; };
+    // Solo el laboratorio pregunta y usa recursion
+    allow-query { lab; };
+    recursion yes;
+    allow-recursion { lab; };
+    // Lo de fuera se pregunta a Internet
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    // Evita fallos de DNSSEC en laboratorio
+    dnssec-validation no;
+    // Solo el secundario puede copiarse las zonas
+    allow-transfer { 10.3.255.253; };
+    // Avisa al secundario cada vez que cambia una zona
+    notify yes;
+    also-notify { 10.3.255.253; };
+};
+
+// Estadisticas por HTTP: solo las pueden leer el exporter y el propio DNS
+statistics-channels {
+    inet 10.1.255.253 port 8053 allow { 10.5.0.15; 127.0.0.1; };
+};

@@ -1,0 +1,10 @@
+# IP fija en la red de monitorizacion
+auto eth0
+iface eth0 inet static
+    address 10.5.0.15
+    netmask 255.255.0.0
+    # Router Australia: salida a otras redes
+    gateway 10.5.0.1
+    # DNS del laboratorio
+    up echo nameserver 10.1.255.253 > /etc/resolv.conf
+    up echo nameserver 10.3.255.253 >> /etc/resolv.conf

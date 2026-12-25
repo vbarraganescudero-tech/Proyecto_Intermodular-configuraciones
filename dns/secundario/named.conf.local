@@ -1,0 +1,22 @@
+// Zona directa: copia del primario
+zone "alhena.com" {
+    type slave;
+    masters { 10.1.255.253; };
+    file "db.alhena.com";
+    // Guarda la copia en texto (por defecto es binario)
+    masterfile-format text;
+};
+// Zona inversa IPv4: copia del primario
+zone "10.in-addr.arpa" {
+    type slave;
+    masters { 10.1.255.253; };
+    file "db.alhena_ipv4";
+    masterfile-format text;
+};
+// Zona inversa IPv6: copia del primario
+zone "7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa" {
+    type slave;
+    masters { 10.1.255.253; };
+    file "db.alhena_ipv6";
+    masterfile-format text;
+};

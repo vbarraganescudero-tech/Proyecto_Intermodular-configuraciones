@@ -1,0 +1,16 @@
+# IP fija IPv4 de eth0
+auto eth0
+iface eth0 inet static
+    address 10.2.255.254
+    netmask 255.255.0.0
+    gateway 10.2.0.1
+    up echo nameserver 10.1.255.253 > /etc/resolv.conf
+    up echo nameserver 10.3.255.253 >> /etc/resolv.conf
+    up echo search alhena.com >> /etc/resolv.conf
+
+# IP fija IPv6 de eth0
+iface eth0 inet6 static
+	address 2021:16:17:2::255:254
+	netmask 64
+	gateway 2021:16:17:2::1
+	up echo nameserver 2021:16:17:1::255:253 >> /etc/resolv.conf

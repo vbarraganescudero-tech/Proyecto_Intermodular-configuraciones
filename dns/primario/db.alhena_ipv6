@@ -1,0 +1,29 @@
+$ORIGIN .
+$TTL 86400	; 1 day
+7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa IN SOA	ns1.alhena.com. admin.alhena.com. (
+				2026122310 ; serial
+				28800      ; refresh (8 hours)
+				7200       ; retry (2 hours)
+				2419200    ; expire (4 weeks)
+				86400      ; minimum (1 day)
+				)
+			NS	ns1.alhena.com.
+			NS	ns2.alhena.com.
+$ORIGIN 0.0.0.7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa.
+3.5.2.0.5.5.2.0.0.0.0.0.0.0.0.0.1 PTR ns1.alhena.com.
+$ORIGIN 0.0.0.0.0.0.0.0.0.2.0.0.0.7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa.
+$TTL 1333	; 22 minutes 13 seconds
+2.0.0.0.0.3.0		PTR	pc6-2021-16-17-2--30-2.alhena.com.
+			DHCID	( AAIB80cJ0dq/jHj2d7VNSVnM/qurbC3e95vCIKLK/nbQ
+				1K4= ) ; 2 1 32
+$TTL 86400	; 1 day
+4.5.2.0.5.5.2		PTR	dhcp-secundario.alhena.com.
+$ORIGIN 0.0.0.0.0.0.0.0.0.3.0.0.0.7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa.
+3.5.2.0.5.5.2		PTR	ns2.alhena.com.
+$ORIGIN 0.0.0.0.0.0.0.0.0.4.0.0.0.7.1.0.0.6.1.0.0.1.2.0.2.ip6.arpa.
+$TTL 1333	; 22 minutes 13 seconds
+2.0.0.0.0.3.0		PTR	pc6-2021-16-17-4--30-2.alhena.com.
+			DHCID	( AAIBBE6gORbD3OHpzTVK+7fR8E1Cwq3ZJGCavgF0lJar
+				rB4= ) ; 2 1 32
+$TTL 86400	; 1 day
+4.5.2.0.5.5.2		PTR	dhcp-primario.alhena.com.
