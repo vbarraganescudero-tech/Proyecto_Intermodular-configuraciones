@@ -57,15 +57,9 @@ interfaces {
         hw-id "0c:68:70:ea:00:08"
     }
     ethernet eth9 {
-        address "10.255.255.41/30"
-        address "2021:16:17:20::2/64"
         hw-id "0c:68:70:ea:00:09"
     }
     loopback lo {
-    }
-}
-nat {
-    source {
     }
 }
 protocols {
@@ -92,9 +86,6 @@ protocols {
             network "broadcast"
         }
         interface eth5 {
-            area "0"
-        }
-        interface eth9 {
             area "0"
         }
         parameters {
@@ -124,9 +115,6 @@ protocols {
             area "0.0.0.0"
         }
         interface eth5 {
-            area "0.0.0.0"
-        }
-        interface eth9 {
             area "0.0.0.0"
         }
         parameters {
